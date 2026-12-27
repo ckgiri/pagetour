@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>pagetour demo</title>
+  <style>
+    body {
+      margin: 0;
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+      background: #f4f5f7;
+      color: #1b1f24;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      padding: 14px 24px;
+      background: #fff;
+      border-bottom: 1px solid #d9dce1;
+    }
+    header strong {
+      margin-right: auto;
+    }
+    input,
+    button {
+      padding: 8px 12px;
+      font: inherit;
+      border: 1px solid #b6bcc6;
+      border-radius: 6px;
+      background: #fff;
+    }
+    main {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      padding: 24px;
+    }
+    section {
+      padding: 18px;
+      background: #fff;
+      border-radius: 10px;
+    }
+    section b {
+      display: block;
+      font-size: 26px;
+    }
+  </style>
+  <header>
+    <strong>Bike shop</strong>
+    <input id="search" placeholder="Search orders" />
+    <button id="new">New order</button>
+    <button id="tour">Show me around</button>
+  </header>
+  <main>
+    <section id="sales">Sales today<b>1,240 €</b></section>
+    <section>Open orders<b>18</b></section>
+    <section>Repairs<b>5</b></section>
+  </main>
+  <script type="module">
+    import { createTour } from '/index.js';
+    const tour = createTour([
+      { title: 'Welcome to your shop', text: 'This short tour shows the three things you need every day.' },
+      { target: '#search', title: 'Find an order', text: 'Type a name or an order number.' },
+      { target: '#sales', title: 'Sales', text: 'This number is updated every minute.', side: 'right' },
+      { target: '#new', title: 'Try it', text: 'Press the button to add an order.', interactive: true },
+    ]);
+    document.querySelector('#tour').addEventListener('click', () => tour.start());
+  </script>
+</html>

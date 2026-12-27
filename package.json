@@ -1,0 +1,77 @@
+{
+  "name": "pagetour",
+  "version": "1.0.0",
+  "description": "Shows new users around a web page, one highlighted element at a time. Works with every framework and strict security rules. Typed, zero dependencies.",
+  "keywords": [
+    "tour",
+    "product-tour",
+    "guided-tour",
+    "onboarding",
+    "walkthrough",
+    "tutorial",
+    "intro",
+    "feature-tour",
+    "highlight",
+    "tooltip",
+    "popover",
+    "accessible"
+  ],
+  "homepage": "https://github.com/ckgiri/pagetour#readme",
+  "bugs": {
+    "url": "https://github.com/ckgiri/pagetour/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ckgiri/pagetour.git"
+  },
+  "funding": "https://github.com/sponsors/ckgiri",
+  "license": "MIT",
+  "author": "CK Giri",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "npm run build && node --test",
+    "check:package": "npm run build && publint --strict && attw --pack . --profile esm-only",
+    "check": "npm run lint && npm run format:check && npm run test && npm run check:package",
+    "prepublishOnly": "npm run check",
+    "test:browser": "npm run build && node scripts/browsers.mjs",
+    "demo": "npm run build && node scripts/demo.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3",
+    "publint": "^0.3.25",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}
